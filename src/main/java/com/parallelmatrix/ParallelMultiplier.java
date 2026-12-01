@@ -36,17 +36,14 @@ public class ParallelMultiplier implements MatrixMultiplier, AutoCloseable {
 
         Matrix result = new Matrix(a.getRows(), b.getColumns());
 
-        int totalCells = Math.multiplyExact(
-                result.getRows(),
-                result.getColumns());
-
         MatrixMultiplyTask task = new MatrixMultiplyTask(
                 a,
                 b,
                 result,
                 0,
-                totalCells,
-                threshold);
+                result.getRows(),
+                threshold
+        );
 
         pool.invoke(task);
 

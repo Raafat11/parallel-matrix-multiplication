@@ -1,74 +1,77 @@
+
 package com.parallelmatrix;
 
 import java.util.concurrent.RecursiveAction;
 
 public class MatrixMultiplyTask extends RecursiveAction {
+
     private final Matrix a;
     private final Matrix b;
     private final Matrix result;
 
-    private final int startCell;
-    private final int endCell;
+    private final int startRow;
+    private final int endRow;
     private final int threshold;
 
     MatrixMultiplyTask(
             Matrix a,
             Matrix b,
             Matrix result,
-            int startCell,
-            int endCell,
+            int startRow,
+            int endRow,
             int threshold) {
 
         this.a = a;
         this.b = b;
         this.result = result;
-        this.startCell = startCell;
-        this.endCell = endCell;
+        this.startRow = startRow;
+        this.endRow = endRow;
         this.threshold = threshold;
     }
 
     @Override
     protected void compute() {
 
-        int numberOfCells = endCell - startCell;
+        int numberOfRows = endRow - startRow;
 
-        if (numberOfCells <= threshold) {
-            multiplyCells();
+        if (numberOfRows <= threshold) {
+            multiplyRows();
             return;
         }
 
-        int middle = startCell + numberOfCells / 2;
+        int middle = startRow + numberOfRows / 2;
 
         MatrixMultiplyTask leftTask = new MatrixMultiplyTask(
                 a, b, result,
-                startCell, middle, threshold);
+                startRow, middle, threshold);
 
         MatrixMultiplyTask rightTask = new MatrixMultiplyTask(
                 a, b, result,
-                middle, endCell, threshold);
+                middle, endRow, threshold);
 
         invokeAll(leftTask, rightTask);
     }
 
-    private void multiplyCells() {
+    private void multiplyRows() {
 
-        int resultColumns = result.getColumns();
+        for (int row = startRow; row < endRow; row++) {
 
-        for (int cell = startCell; cell < endCell; cell++) {
+            for (int column = 0;
+                 column < result.getColumns();
+                 column++) {
 
-            int row = cell / resultColumns;
-            int column = cell % resultColumns;
+                long sum = 0;
 
-            long sum = 0;
+                for (int k = 0; k < a.getColumns(); k++) {
 
-            for (int k = 0; k < a.getColumns(); k++) {
+                    long product =
+                            (long) a.get(row, k) * b.get(k, column);
 
-                long product = (long) a.get(row, k) * b.get(k, column);
+                    sum = Math.addExact(sum, product);
+                }
 
-                sum = Math.addExact(sum, product);
+                result.set(row, column, Math.toIntExact(sum));
             }
-
-            result.set(row, column, Math.toIntExact(sum));
         }
     }
 }
