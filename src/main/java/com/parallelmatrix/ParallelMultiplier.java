@@ -25,14 +25,7 @@ public class ParallelMultiplier implements MatrixMultiplier, AutoCloseable {
     @Override
     public Matrix multiply(Matrix a, Matrix b) {
 
-        if (a == null || b == null) {
-            throw new IllegalArgumentException("Matrices cannot be null.");
-        }
-
-        if (a.getColumns() != b.getRows()) {
-            throw new IllegalArgumentException(
-                    "Matrix dimensions are incompatible for multiplication.");
-        }
+        MatrixKernel.validateOperands(a, b);
 
         Matrix result = new Matrix(a.getRows(), b.getColumns());
 

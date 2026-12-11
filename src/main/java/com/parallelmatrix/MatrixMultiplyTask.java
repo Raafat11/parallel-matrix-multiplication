@@ -35,7 +35,7 @@ public class MatrixMultiplyTask extends RecursiveAction {
         int numberOfRows = endRow - startRow;
 
         if (numberOfRows <= threshold) {
-            multiplyRows();
+            MatrixKernel.multiplyRows(a, b, result, startRow, endRow);
             return;
         }
 
@@ -50,28 +50,5 @@ public class MatrixMultiplyTask extends RecursiveAction {
                 middle, endRow, threshold);
 
         invokeAll(leftTask, rightTask);
-    }
-
-    private void multiplyRows() {
-
-        for (int row = startRow; row < endRow; row++) {
-
-            for (int column = 0;
-                 column < result.getColumns();
-                 column++) {
-
-                long sum = 0;
-
-                for (int k = 0; k < a.getColumns(); k++) {
-
-                    long product =
-                            (long) a.get(row, k) * b.get(k, column);
-
-                    sum = Math.addExact(sum, product);
-                }
-
-                result.set(row, column, Math.toIntExact(sum));
-            }
-        }
     }
 }

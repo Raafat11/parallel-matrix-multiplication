@@ -83,6 +83,7 @@ parallel-matrix-multiplication/
 │                   ├── MatrixInput.java
 │                   ├── RandomMatrixGenerator.java
 │                   ├── MatrixMultiplier.java
+│                   ├── MatrixKernel.java
 │                   ├── SequentialMultiplier.java
 │                   ├── MatrixMultiplyTask.java
 │                   ├── ParallelMultiplier.java
@@ -166,7 +167,8 @@ files in the `out` directory.
 java -cp out com.parallelmatrix.Main
 ```
 
-`Main` is the application's entry point.
+`Main` opens a console menu: enter matrices by hand or generate random ones,
+then it runs both multipliers, prints their times and checks that the results match.
 
 ### 3. Run the test suite
 
