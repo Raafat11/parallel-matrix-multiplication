@@ -88,7 +88,10 @@ parallel-matrix-multiplication/
 │                   ├── MatrixMultiplyTask.java
 │                   ├── ParallelMultiplier.java
 │                   ├── MatrixTest.java
-│                   └── BenchmarkRunner.java
+│                   ├── BenchmarkRunner.java
+│                   ├── BenchmarkDashboard.java
+│                   ├── BenchmarkEngine.java
+│                   └── SpeedupChart.java
 │
 ├── benchmark_results.csv
 ├── README.md
@@ -200,6 +203,15 @@ A different output path can be supplied as the first argument:
 ``` powershell
 java -cp out com.parallelmatrix.BenchmarkRunner benchmark_run.csv
 ```
+
+### 5. Run the benchmark dashboard (GUI)
+
+``` powershell
+java -cp out com.parallelmatrix.BenchmarkDashboard
+```
+
+Choose sizes, threads, threshold and number of runs, then press **Run benchmark**
+to see the results table and speedup plot. **Export CSV** saves the table.
 
 ## Testing and Validation
 

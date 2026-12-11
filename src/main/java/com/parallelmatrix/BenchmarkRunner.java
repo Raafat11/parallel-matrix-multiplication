@@ -356,7 +356,7 @@ double parallelStdDev =
     }
 
     // Return the median of the measured values.
-    private static long median(long[] values) {
+    static long median(long[] values) {
 
         long[] sortedValues = values.clone();
 
